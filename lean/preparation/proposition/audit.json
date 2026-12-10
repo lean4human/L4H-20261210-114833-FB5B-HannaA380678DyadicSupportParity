@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed to zero and degree one to one. Both agreements are stated explicitly and do not depend on the parity bound.",
+      "clause": "normalized-series",
+      "conclusion": "IsGF records both normalizations in the predicate used for the existential witness and for every series in the parity obligation.",
+      "definitions": "The type PowerSeries ℤ is ℤ[[x]]. The maps constantCoeff and coeff 1 read the constant and linear coefficients, respectively.",
+      "dependencies": "The formal series and coefficient operations come from Mathlib. OEIS FORMULA and EXAMPLE specify the normalizations.",
+      "hypotheses": "A(0)=0 and a(1)=1 are the two normalization conjuncts, matching the sum beginning at degree one and the linear coefficient in EXAMPLE.",
+      "nonvacuity": "The fixed upstream generatingSeries satisfies both conditions, as the first two conjuncts of generating_equation record.",
+      "quantifiers": "A ranges over integral formal power series, and the coefficient a(n) is read at each degree n of that same A.",
+      "scope_and_credit": "Hanna’s OEIS entry supplies the series. IsGF gives its Lean representation, and TrureTuring supplies the cited witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quadratic correction has no constant or linear term, leaving the inner series with constant term zero and linear coefficient one.",
+      "clause": "generating-equation",
+      "conclusion": "The result of composing A with X minus A² divided by 1 - A² is exactly X, in the same order as FORMULA (1).",
+      "definitions": "The inner series is X minus the square of A multiplied by invOfUnit (1 - A ^ 2) 1. The outer A is applied by subst.",
+      "dependencies": "The source equation is OEIS NAME and FORMULA (1). Mathlib supplies substitution and the formal inverse at unit constant coefficient one.",
+      "hypotheses": "Since A has constant coefficient zero, 1 - A² has constant coefficient one and a formal inverse. The inner series has constant coefficient zero, allowing substitution.",
+      "nonvacuity": "The cited generating_equation supplies equality for generatingSeries, so a series satisfies the composition requirement and both normalizations.",
+      "quantifiers": "For any A under consideration, IsGF requires an identity of entire formal power series, so equality holds coefficient by coefficient.",
+      "scope_and_credit": "The equation is Hanna’s series definition. The cited TrureTuring theorem verifies that definition for its constructed series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition is an exact identity of series, including degree zero and one, with normalization already in IsGF.",
+      "clause": "normalized-existence",
+      "conclusion": "The Lean existential gives a nonempty class of solutions to the normalized equation named in the frozen manuscript.",
+      "definitions": "The witness belongs to ℤ[[x]] and must satisfy the same IsGF predicate as the universal parity statement.",
+      "dependencies": "The frozen Lean existential uses only Mathlib operations. TrureTuring’s generating_equation supplies the proposed proof witness.",
+      "hypotheses": "The witness must meet both coefficient normalizations and the entire generating equation. There are no additional parameters.",
+      "nonvacuity": "Take the fixed upstream generatingSeries and use generating_equation for all three conjuncts required by IsGF.",
+      "quantifiers": "The first conjunct asks for at least one integral formal series. The second conjunct nevertheless ranges over every normalized solution.",
+      "scope_and_credit": "The entry specifies a generating series. The frozen manuscript makes existence explicit as a formal obligation. It is part of the single recorded target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is outside COMMENTS. With exponent zero the two families give n = 1 and n = 2, in agreement with the first two coefficients.",
+      "clause": "dyadic-parity-equivalence",
+      "conclusion": "The biconditional preserves both directions. An odd coefficient forces membership in one dyadic family, and either family forces an odd coefficient.",
+      "definitions": "Odd (coeff n A) equals the congruence a(n) ≡ 1 modulo 2. Shifting the two A027383 formulas by two gives the disjunction in Lean.",
+      "dependencies": "The equivalence is anchored to OEIS COMMENTS. In the citation proof, generating_unique makes A the canonical series and hanna_conjecture handles every positive index.",
+      "hypotheses": "The only hypotheses are IsGF A and positive n. The Lean natural index with 1 ≤ n covers exactly the displayed positive integer indices.",
+      "nonvacuity": "The independent existence conjunct supplies a normalized series. The first two positive indices give actual instances of the parity condition.",
+      "quantifiers": "The statement ranges over every A satisfying IsGF and every n with 1 ≤ n. The exponent m is existentially quantified over the natural numbers.",
+      "scope_and_credit": "Paul D. Hanna is credited for the conjecture. The complete cited Lean proof is by TrureTuring at the fixed commit. The scope is A380678.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ebc595ff3b9d8368701e283a59a644e09887ddf20bae82a20385bebd53b0730",
+  "repository": "lean4human/L4H-20261210-114833-FB5B-HannaA380678DyadicSupportParity",
+  "reviewer_operation": "site-review-fgDDyKBWMMzFQRJYJt-6flVqWDejLSrvmwhjkkGNOrU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed A380678 entry has one conjecture, the COMMENTS biconditional for all n ≥ 1. NAME, OFFSET, FORMULA (1), and EXAMPLE fix the series and its normalization. The frozen manuscript explicitly requires a solution and the same biconditional for every normalized solution. The four clauses account for the domain and normalization, the defining equation, existence, and the complete parity equivalence. FORMULA (2)–(4), the examples, the finite program and the cross-references state identities, data or related sequences without another question in this entry.",
+  "source_digest": "004884207399241afb1badd98ae11a78f13b7e7d3184501a32dd08d8876a42fa",
+  "target_id": "proposition"
+}

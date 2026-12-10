@@ -24,6 +24,30 @@
           "value": "这一猜想把由非线性复合方程隐式定义的生成函数 $A(x)$ 模 $2$ 后的全部非零项，精确刻画为两族由 $2$ 的幂平移所得的指标。"
         }
       },
+      "review": {
+        "boundary_cases": "The generating series has zero constant term and linear coefficient one. The parity assertion starts at n = 1, and the two m = 0 indices are 1 and 2.",
+        "correspondence": {
+          "conclusion": "The target gives existence and the pointwise equivalence. It replaces membership in A027383 with the two source families after adding two to the index.",
+          "correspondence": "Substitution is in the order given by FORMULA (1). The two quantified natural indices encode positive n and nonnegative m, and Odd is the parity test for integer coefficients.",
+          "definitions": "The integer series has no constant term and starts with x. Its nth coefficient is coeff n A, and invOfUnit uses the unit constant coefficient one of the denominator.",
+          "hypotheses": "The quantified series is subject to the same two normalizations and substitution equation in the prose and Lean. The parity check covers every index n ≥ 1.",
+          "reviewer": "site-review-fgDDyKBWMMzFQRJYJt-6flVqWDejLSrvmwhjkkGNOrU",
+          "scope": "The sole source conjecture is fully represented. The integral existence clause makes its underlying object explicit, and uniqueness is used by the citation proof to transfer the result.",
+          "source_statement": "The fixed OEIS A380678 COMMENTS ask whether, for each positive index, the coefficient is odd exactly when the index is a term of A027383. NAME and FORMULA (1) give the defining equation."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proof citation additionally pins TrureTuring and uses generating_equation, generating_unique, and hanna_conjecture at that commit.",
+        "domains": "A belongs to ℤ[[x]]. Lean quantifies n over the natural numbers with 1 ≤ n and m over all natural numbers.",
+        "evidence": {
+          "audit_sha256": "b79009b417b0558f5af9e43349869957710b53314d43f8617fc127ebedba6eb1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ebc595ff3b9d8368701e283a59a644e09887ddf20bae82a20385bebd53b0730"
+        },
+        "nonvacuity": "The existence conjunct requires an actual normalized solution. The cited generating_equation provides it, and the displayed OEIS prefix agrees at the first positive indices.",
+        "preparer": "site-publication-2d0c98c2d335a483d4766870bcacdbcedd8ea8b9",
+        "reviewer": "site-review-fgDDyKBWMMzFQRJYJt-6flVqWDejLSrvmwhjkkGNOrU",
+        "source_sha256": "004884207399241afb1badd98ae11a78f13b7e7d3184501a32dd08d8876a42fa",
+        "target_digest": "e7206dc008d869a53b8af60de9ad41efa3dba7c18e72a070835e092d6dad7c6b"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "2d0c98c2d335a483d4766870bcacdbcedd8ea8b9",
         "sha256": "004884207399241afb1badd98ae11a78f13b7e7d3184501a32dd08d8876a42fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e7206dc008d869a53b8af60de9ad41efa3dba7c18e72a070835e092d6dad7c6b"
     }
   }
