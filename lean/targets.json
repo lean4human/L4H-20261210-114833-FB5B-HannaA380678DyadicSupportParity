@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114833-FB5B-HannaA380678DyadicSupportParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the normalized generating equation has an integral formal power series solution and that for every such solution and every integer index $n\\geq 1$, the coefficient $a(n)$ is odd if and only if $n$ belongs to OEIS A027383. Explicitly, $$a(n)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\\exists m\\in\\mathbb{Z}_{\\geq 0},\\quad n+2=3\\cdot 2^m\\ \\text{or}\\ n+2=4\\cdot 2^m.$$",
+          "title": "Hanna's parity conjecture for OEIS A380678",
+          "value": "The conjecture determines the entire support of the reduction of $A(x)$ modulo $2$ as two families of powers of two shifted by $2$, despite the implicit nonlinear composition equation defining its coefficients."
+        },
+        "zh": {
+          "statement": "证明归一化生成方程在整数形式幂级数中有解，并且对每个这样的解及每个整数指标 $n\\geq 1$，系数 $a(n)$ 为奇数当且仅当 $n$ 属于 OEIS A027383。具体而言，$$a(n)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\\exists m\\in\\mathbb{Z}_{\\geq 0},\\quad n+2=3\\cdot 2^m\\ \\text{或}\\ n+2=4\\cdot 2^m.$$",
+          "title": "Hanna 的 OEIS A380678 奇偶性猜想",
+          "value": "这一猜想把由非线性复合方程隐式定义的生成函数 $A(x)$ 模 $2$ 后的全部非零项，精确刻画为两族由 $2$ 的幂平移所得的指标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A380678, COMMENTS (the sole conjecture); NAME, OFFSET (1,3), FORMULA (1) and EXAMPLE specify the generating series. AUTHOR: Paul D. Hanna, Feb 14 2025.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Paul D. Hanna and gives 14 February 2025 as the entry author date. The conjecture appears in COMMENTS. The TrureTuring project has an integral formal power series proof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The cited generating_equation and generating_unique identify the normalized series, and hanna_conjecture gives the parity equivalence for all positive indices.",
+        "revision": "2d0c98c2d335a483d4766870bcacdbcedd8ea8b9",
+        "sha256": "004884207399241afb1badd98ae11a78f13b7e7d3184501a32dd08d8876a42fa"
+      },
+      "state": "preparing",
+      "target_digest": "e7206dc008d869a53b8af60de9ad41efa3dba7c18e72a070835e092d6dad7c6b"
+    }
+  }
 }
